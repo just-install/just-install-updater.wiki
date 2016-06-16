@@ -1,4 +1,4 @@
-An update rule is a set of urls and filters that allow retrieving the latest download link for an app. It is written in JSON format and located in the update-rules.json file. A rule is composed of several items:
+An update rule is a set of urls, settings and filters that allow retrieving the latest download link for an app. It is written in JSON format and located in the [update-rules.json](https://github.com/guiweber/just-install-updater/blob/master/update-rules.json) file. A rule is composed of several items:
 
 1. **updater:** contains the instructions to update the download link.
 1. **versioner:** containts the instructions to update the version number.
@@ -8,7 +8,7 @@ An update rule is a set of urls and filters that allow retrieving the latest dow
 Note that the entry name must match that of the entry in the just-install registry for the same app.
 
 
-```
+```JSON
 "myapp": {
   "url": "https://myapp.com/download/",
   "forceHTTPS": true
@@ -19,7 +19,7 @@ Note that the entry name must match that of the entry in the just-install regist
 
 #### Updater
 The updater element contains one entry for each architecture, and must reflect those present in the just-install registry file (just-install.json) for each app.
-```
+```JSON
 "x86":{...},
 "x86_64":{...}
 ```
@@ -31,3 +31,16 @@ Each entry may contain the following elements, depending on the rule type:
 1. **selector:** css selector used to select the relevant items on the pages
 1. **filter:** regexp filter used to filter the results
 1. **baselink:** universal download url in which the version number can be inserted
+
+#### Versioner
+The versioner is what allows extracting the version number from the data. It contains the following items:
+
+1. **rule type:** Use "from-link" for link type rules, and "from-data" for version type rules. 
+1. **extractor:** Regexp filter used to extract the version number from the data. Make sure it has only one set of capturing parenthesis that will capture the version number.
+
+```JSON
+"versioner": {
+  "rule_type": "from-link",
+  "extractor": "myapp-v([0-9]*(?:\\.[0-9]*)*).{4}\\.msi$"
+}
+```
