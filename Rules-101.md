@@ -36,7 +36,7 @@ Each entry may contain the following elements, depending on the [rule type](http
 The versioner is what allows extracting the version number from the data. It contains the following items:
 
 1. **rule type:** Use "from-link" for link type rules, and "from-data" for version type rules. 
-1. **extractor:** Regexp filter used to extract the version number from the data. Make sure it has only one set of capturing parenthesis that will capture the version number.
+1. **extractor:** Regexp filter used to extract the version number from the data. In general, only one set of capturing parenthesis is needed to capture the whole version number. If more than one set of capturing parenthesis are used, they will be concatenated together separated by coma. This can be useful if the version number is not formatted properly in the data from which it is retrieved.
 
 ```JSON
 "versioner": {
