@@ -1,4 +1,4 @@
 Welcome to the just-install-updater wiki!
 
-[Update rules basics]
-[Types of rules]
+- [Rules-101](Rules-101)
+- [Rule types](Rule-types)
