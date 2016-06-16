@@ -4,6 +4,6 @@ The css-html-version type extracts a version number from the inner html data of 
 "x86":{
   "rule_type": "css-html-version",
   "selector": "[href$='myapp.html']",
-  "baselink": "https://downloads.myappserver.net/win32/myapp-{{.version}}/myapp_{{.version}}_setup.exe"
+  "baselink": "https://myappserver.net/win32/myapp-{{.version}}/myapp_{{.version}}_setup.exe"
 }
 ```
