@@ -24,7 +24,7 @@ The updater element contains one entry for each architecture, and must reflect t
 "x86_64":{...}
 ```
 
-Each entry may contain the following elements, depending on the rule type:
+Each entry may contain the following elements, depending on the [rule type](https://github.com/guiweber/just-install-updater/wiki/Rule-types):
 
 1. **rule_type:** the type of the rule
 1. **url:** optional architecture specific url
