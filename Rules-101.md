@@ -31,6 +31,3 @@ Each entry may contain the following elements, depending on the rule type:
 1. **selector:** css selector used selecct the relevant items on the pages
 1. **filter:** regexp filter used to filter the results
 1. **baselink:** universal download url in which the version number can be inserted
-
-There are two main rule types: the link rules and the version rules.
-**The link rules should be used whenever possible**, as they retrieve a new link from the data at the provided url and are less prone to failure. The version rules update a base link (hardcoded in the rule) with a new version number, and should only be used when a new link cannot be retrieved reliably.
