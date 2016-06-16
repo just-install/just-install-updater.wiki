@@ -1,4 +1,4 @@
-The css-html-version type extracts a version number from the inner html data of the elements matched by the css selector. The versioner filters are used to extract the version number from the match data.
+The css-html-version type extracts a version number from the inner html data of the elements matched by the css selector. The versioner filters are used to extract the version number from the data.
 
 ```JSON
 "x86":{
