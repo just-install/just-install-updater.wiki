@@ -6,7 +6,7 @@ The advanced type executes an external js script with the name of the app, which
 }
 ```
 
-The script must expose a function that recieves the page data and architecture in argument, and returns a download link.
+The script must expose the `getlink` function which receives the page data and architecture in argument, and returns a download link.
 ```javascript
 exports.get_link = function(page, arch){}
 ```
