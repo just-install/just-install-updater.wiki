@@ -1,4 +1,4 @@
-The css-link type uses a css `selector` to get the relevant elements on the page. If the optional regexp `filter` is provided. links are then extracted from a specific attribute of the remaining elements. By default, the *href* attribute is used, but it can be specified by providing the optional `link_attribute` setting. If multiple results are found, the one with the highest version number is kept.
+The css-link type uses a css `selector` to get the relevant elements on the page. Then, the results are passed through the optional regexp `filter`, if provided. Finally, links are extracted from a specific attribute of the remaining elements. The "href" attribute is used by default, but another one can be specified by defining the optional `link_attribute` setting. If multiple results are found, the one with the highest version number is kept.
 
  then extracts the href attribute from the matches. 
 
