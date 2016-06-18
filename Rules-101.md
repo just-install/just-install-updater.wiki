@@ -29,6 +29,7 @@ Each entry may contain the following elements, depending on the [rule type](http
 1. **rule_type:** the type of the rule
 1. **url:** optional architecture specific url
 1. **selector:** css selector used to select the relevant items on the pages
+1. **link_attribute:** The attribute from which to retrieve the link. Defaults to "href"
 1. **filter:** regexp filter used to filter the results
 1. **baselink:** universal download url in which the version number can be inserted
 
