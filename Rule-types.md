@@ -3,6 +3,7 @@ There are two main rule types: the *link* rules and the *version* rules. The fir
 **Rule types**
 - [css-link](css-link-type)
 - [regexp-link](regexp-link-type)
+- [json-link](json-link-type)
 - [css-html-version](css-html-version-type)
 - [regexp-version](regexp-version-type)
 - [advanced](advanced-type)
