@@ -9,9 +9,4 @@ The following base pattern usually works well should be used as a starting point
 - Avoid structural css-selectors when possible. E.g. `#download-button` or `a[href$='-x64.msi']` are less likely to break than `div:nth-child(2) > div:nth-child(2) > a:nth-child(5)` if the structure of the page changes.
 - Use secure (https) urls whenever possible
 - Get secure (https) download links whenever possible, but make sure the host actually supports downloading the file through https before using ForceHTTPS, since many hosts redirect to http when the download starts.
-
-**Testing your new rule:**
-
-The fastest way to test a rule is to run the following command: `node jiup *path_to_just_install_dev_folder* *rule_name* -ns -v`.
-
-If you don't have just-install on your machine, you can also run `npm test` from the just-install updater folder, but this will take more time because all the rules will be tested.
+- Test your rule!
