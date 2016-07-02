@@ -18,7 +18,7 @@ Note that the entry name must match that of the entry in the just-install regist
 ```
 
 #### Updater
-The updater element contains one entry for each architecture, and must reflect those present in the just-install registry file [(just-install.json)](https://github.com/lvillani/just-install/blob/master/just-install.json) for each app.
+The updater is what allows fetching the data needed to update the registry. It contains one entry for each architecture, and must reflect the architectures present in the just-install registry file [(just-install.json)](https://github.com/lvillani/just-install/blob/master/just-install.json) for each app.
 ```JSON
 "x86":{...},
 "x86_64":{...}
