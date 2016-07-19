@@ -37,7 +37,7 @@ Each entry contains some of the following elements, depending on the [rule type]
 The versioner is what allows extracting the version number from the data. It contains the following items:
 
 1. **extractor:** Regexp filter used to extract the version number from the data. In general, only one set of capturing parenthesis is needed to capture the whole version number.
-1. **source (optional):** By default, the version number is retrieved from the data selected/filtered by the updater. If you wish to retrieve the version number from the full web-page instead, define this parameter to "page".
+1. **data (optional):** By default, the version number is retrieved from the data selected/filtered by the updater. If you wish to retrieve the version number from the full web-page instead, define this parameter to "page".
 
 ```JSON
 "versioner": {
