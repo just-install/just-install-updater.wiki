@@ -1,9 +1,10 @@
 An update rule is a set of urls, settings and filters that allow retrieving the latest download link for an app. It is written in JSON format and located in the [update-rules.json](https://github.com/guiweber/just-install-updater/blob/master/update-rules.json) file. A rule is composed of several items:
 
 1. **updater:** Contains the instructions to update the download link.
-1. **versioner:** Contains the instructions to update the version number.
 1. **url:** Points to the url where the data needed by the updater can be retrieved. The URL should only be defined there if all architectures (x86/x64) can be updated from a single URL. If not, the architecture specific urls are defined within the updater.
-1. **modifiers (optional):** Modifiers alter the final download link after it has been retrieved. They can be placed at the root of the rule or within the updater instructions if you wish to alter a specific link. See the modifier section at the end of this page for more information.
+1. **version_extractor:** Regular expression that extracts the version number.
+1. **version_source (optional):** Allows specifying the data source to be used for extracting the version number.
+1. **modifiers (optional):** Modifiers alter the final download link after it has been retrieved. They can be placed at the root of the rule or within the updater instructions if you wish to alter a specific link.
 
 Note that the entry name must match that of the entry in the just-install registry for the same app.
 
@@ -12,7 +13,7 @@ Note that the entry name must match that of the entry in the just-install regist
 "myapp": {
   "url": "https://myapp.com/download/",
   "updater": {...},
-  "versioner": {...}
+  "version_extractor": "([0-9]*(?:\\.[0-9]+)*[a-z]?)\\.msi$"
 }
 ```
 
@@ -33,23 +34,23 @@ Each entry contains some of the following elements, depending on the [rule type]
 1. **filter:** regexp filter used to filter the results
 1. **baselink:** universal download url in which the version number can be inserted
 
-### Versioner
-The versioner is what allows extracting the version number from the data. It contains the following items:
+### Version extractor and source
+These parameters control how the version number is extracted from the data:
 
-1. **extractor:** Regexp filter used to extract the version number from the data. In general, only one set of capturing parenthesis is needed to capture the whole version number.
-1. **data (optional):** By default, the version number is retrieved from the data selected/filtered by the updater. If you wish to retrieve the version number from the full web-page instead, define this parameter to "page".
+**version_extractor:** Regexp filter used to extract the version number from the data. In general, only one set of capturing parenthesis is needed to capture the whole version number.
 
 ```JSON
-"versioner": {
-  "extractor": "myapp-v([0-9]*(?:\\.[0-9]*)*).{4}\\.msi$"
-}
+"version_extractor": "myapp-v([0-9]*(?:\\.[0-9]*)*).{4}\\.msi$"
 ```
 
 If more than one set of capturing parenthesis are used, they will be concatenated together separated by coma. This can be useful if the version number is not formatted properly in the data from which it is retrieved.
 ```JSON
-"versioner": {
-  "extractor": "myapp([0-9]{2})([0-9]{2}).{0,4}\\.msi$"
-}
+"version_extractor": "myapp([0-9]{2})([0-9]{2}).{0,4}\\.msi$"
+```
+
+**version_source (optional):** By default, the version number is retrieved from the data selected/filtered by the updater. If you wish to retrieve the version number from the full web-page instead, define this parameter to "page".
+```JSON
+"version_source": "page"
 ```
 
 ### Modifiers
