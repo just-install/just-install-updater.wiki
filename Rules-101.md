@@ -1,9 +1,9 @@
 An update rule is a set of urls, settings and filters that allow retrieving the latest download link for an app. It is written in JSON format and located in the [update-rules.json](https://github.com/guiweber/just-install-updater/blob/master/update-rules.json) file. A rule is composed of several items:
 
-1. **updater:** contains the instructions to update the download link.
-1. **versioner:** contains the instructions to update the version number.
+1. **updater:** Contains the instructions to update the download link.
+1. **versioner:** Contains the instructions to update the version number.
 1. **url:** Points to the url where the data needed by the updater can be retrieved. The URL should only be defined there if all architectures (x86/x64) can be updated from a single URL. If not, the architecture specific urls are defined within the updater.
-1. **forceHTTPS:** define as true if the download links should be changed to HTTPS after being retrieved.
+1. **modifiers (optional):** Modifiers alter the final download link after it has been retrieved. They can be placed at the root of the rule or within the updater instructions if you wish to alter a specific link. See the modifier section at the end of this page for more information.
 
 Note that the entry name must match that of the entry in the just-install registry for the same app.
 
@@ -11,13 +11,13 @@ Note that the entry name must match that of the entry in the just-install regist
 ```JSON
 "myapp": {
   "url": "https://myapp.com/download/",
-  "forceHTTPS": true,
   "updater": {...},
   "versioner": {...}
 }
 ```
 
-#### Updater
+
+### Updater
 The updater dictates how to get and process the data needed to update the registry. It contains one entry for each architecture, and must reflect the architectures present in the just-install registry file [(just-install.json)](https://github.com/lvillani/just-install/blob/master/just-install.json) for each app.
 ```JSON
 "x86":{...},
@@ -33,15 +33,14 @@ Each entry contains some of the following elements, depending on the [rule type]
 1. **filter:** regexp filter used to filter the results
 1. **baselink:** universal download url in which the version number can be inserted
 
-#### Versioner
+### Versioner
 The versioner is what allows extracting the version number from the data. It contains the following items:
 
-1. **rule type:** Use "from-link" for link type rules, and "from-data" for version type rules. 
-1. **extractor:** Regexp filter used to extract the version number from the data. In general, only one set of capturing parenthesis is needed to capture the whole version number. 
+1. **extractor:** Regexp filter used to extract the version number from the data. In general, only one set of capturing parenthesis is needed to capture the whole version number.
+1. **source (optional):** By default, the version number is retrieved from the data selected/filtered by the updater. If you wish to retrieve the version number from the full web-page instead, define this parameter to "page".
 
 ```JSON
 "versioner": {
-  "rule_type": "from-link",
   "extractor": "myapp-v([0-9]*(?:\\.[0-9]*)*).{4}\\.msi$"
 }
 ```
@@ -49,7 +48,31 @@ The versioner is what allows extracting the version number from the data. It con
 If more than one set of capturing parenthesis are used, they will be concatenated together separated by coma. This can be useful if the version number is not formatted properly in the data from which it is retrieved.
 ```JSON
 "versioner": {
-  "rule_type": "from-link",
   "extractor": "myapp([0-9]{2})([0-9]{2}).{0,4}\\.msi$"
 }
 ```
+
+### Modifiers
+Modifiers alter the download links after they have been retrieved. The following modifiers are implemented:
+
+- **forceHTTPS:** If set to true (Boolean), http links will be changed to https links.
+- **append:** The value of this element will be added at the end of the link.
+
+They can be placed at the root of the rule or within the entries of the updater if you wish to alter the link for a specific architecture only.
+
+```JSON
+"myapp": {
+  "url": "https://myapp.com/download/",
+  "forceHTTPS": true,
+  "updater": {...},
+  "versioner": {...}
+}
+```
+```JSON
+"x86":{
+  "rule_type": "css-link",
+  "selector": "#downloadButton2",
+  "append": "&p=win"
+}
+```
+
