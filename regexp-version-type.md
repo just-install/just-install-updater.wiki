@@ -1,4 +1,4 @@
-The regexp-version type extracts a version number from the data matched by the regexp filter. The versioner filters are used to extract the version number from the matched data. If more than one result if found, the one with the highest version number is kept.
+The regexp-version type extracts a version number from the data matched by the regexp filter. The version extraction filters are used to extract the version number from the data. If more than one result if found, the one with the highest version number is kept.
 
 ```JSON
 "x86":{
