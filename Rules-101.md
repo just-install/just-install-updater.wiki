@@ -32,7 +32,7 @@ Each entry contains some of the following elements, depending on the [rule type]
 1. **selector:** css selector used to select the relevant items on the pages
 1. **link_attribute:** the attribute from which to retrieve the link (default: "href")
 1. **filter:** regexp filter used to filter the results
-1. **baselink:** universal download url in which the version number can be inserted
+1. **baselink:** download url in which the version number can be inserted with the {{.version}} placeholder, or {{.version_}} for the version number with underscores replacing the periods.
 
 ### Version extractor and source
 These parameters control how the version number is extracted from the data:
