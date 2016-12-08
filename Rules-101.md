@@ -65,7 +65,8 @@ If more than one set of capturing parenthesis are used, they will be concatenate
 Modifiers alter the download links after they have been retrieved. The following modifiers are implemented:
 
 - **forceHTTPS:** If set to true (Boolean), http links will be changed to https links.
-- **append:** The value of this element will be added at the end of the link.
+- **append:** The value of this element will be added at the end of the links.
+- **replace:** Allows replacing strings in the links. The strings are stored in pair in an array of array. See the example below to see how the strings are stored in this variable.
 
 They can be placed at the root of the rule or within the entries of the updater if you wish to alter the link for a specific architecture only.
 
@@ -82,6 +83,14 @@ They can be placed at the root of the rule or within the entries of the updater 
   "rule_type": "css-link",
   "selector": "#downloadButton2",
   "append": "&p=win"
+}
+```
+```JSON
+"myapp": {
+  "url": "https://myapp.com/download/",
+  "replace": [["replaced_01","replacement_01"], ["replaced_02","replacement_02"]],
+  "updater": {...},
+  "versioner": {...}
 }
 ```
 
