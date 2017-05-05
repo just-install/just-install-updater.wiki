@@ -40,6 +40,9 @@ Each entry contains some of the following elements, depending on the [rule type]
  - {{.version}} for the raw version number. 
  - {{.version_}} for the version number with underscores replacing the periods.
  - {{.version-}} for the version number with dashes replacing the periods.
+ - {{.version[0]}} The first part of the version number (e.g. if the version is 25.32.133, this would insert 25 in the baselink)
+ - {{.version[1]}} The second part of the version number
+ - {{.version[2]}} The third part of the version number
 
 
 ### Version extractor and source
