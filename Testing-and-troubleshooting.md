@@ -1,8 +1,8 @@
 ### Testing your new rule
 
-The fastest way to test a rule is to run the following command: `node jiup *path_to_just_install_dev_folder* *rule_name* -ns -v`.
+The fastest way to test a rule is to run the following command: `node jiup *path_to_just_install_registry_folder* *rule_name* -ns -v`.
 
-If you don't have just-install on your machine, you can also run `npm test` from the just-install updater folder, but this will take more time because all the rules will be tested.
+If you don't have the just-install registry on your machine, you can also run `npm test` from the just-install updater folder, but this will take more time because all the rules will be tested.
 
 ### Troubleshooting
 
