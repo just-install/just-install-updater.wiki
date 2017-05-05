@@ -28,7 +28,7 @@ The updater dictates how to get and process the data needed to update the regist
 Each entry contains some of the following elements, depending on the [rule type](https://github.com/guiweber/just-install-updater/wiki/Rule-types):
 
 1. **rule_type:** the type of the rule
-1. **url:** optional architecture specific url
+1. **url:** optional architecture specific url for retrieving the data
 1. **selector:** css selector used to select the relevant items on the pages
 1. **link_attribute:** the attribute from which to retrieve the link (default: "href")
 1. **filter:** regexp filter used to filter the results
