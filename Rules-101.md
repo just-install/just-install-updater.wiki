@@ -1,10 +1,10 @@
 An update rule is a set of urls, settings and filters that allow retrieving the latest download link for an app. It is written in JSON format and located in the [update-rules.json](https://github.com/guiweber/just-install-updater/blob/master/update-rules.json) file. A rule is composed of several items:
 
-1. **updater:** Contains the instructions to update the download link.
+1. [**updater:**](#updater) Contains the instructions to update the download link.
 1. **url:** Points to the url where the data needed by the updater can be retrieved. The URL should only be defined there if all architectures (x86/x64) can be updated from a single URL. If not, the architecture specific urls are defined within the updater.
-1. **version_extractor:** Regular expression that extracts the version number.
-1. **version_source (optional):** Allows specifying the data source to be used for extracting the version number.
-1. **modifiers (optional):** Modifiers alter the final download link after it has been retrieved. They can be placed at the root of the rule or within the updater instructions if you wish to alter a specific link.
+1. [**version_extractor:**](#version-extractor-and-source) Regular expression that extracts the version number.
+1. [**version_source (optional):**](#version-extractor-and-source) Allows specifying the data source to be used for extracting the version number.
+1. [**modifiers (optional):**](#modifiers) Modifiers alter the final download link after it has been retrieved. They can be placed at the root of the rule or within the updater instructions if you wish to alter a specific link.
 
 Note that the entry name must match that of the entry in the just-install registry for the same app.
 
